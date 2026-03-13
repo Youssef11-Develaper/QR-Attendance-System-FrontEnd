@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications - QR Attendance System</title>
+  <link rel="stylesheet" href="../css/student-styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <i class="fas fa-qrcode"></i> QR Attendance
+        </div>
+      </div>
+      <nav>
+        <ul class="sidebar-menu">
+          <li>
+            <a href="student-dashboard.html">
+              <span class="menu-icon"><i class="fas fa-home"></i></span>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="student-attendance.html">
+              <span class="menu-icon"><i class="fas fa-calendar-check"></i></span>
+              <span>Attendance</span>
+            </a>
+          </li>
+          <li>
+            <a href="student-notifications.html" class="active">
+              <span class="menu-icon"><i class="fas fa-bell"></i></span>
+              <span>Notifications</span>
+            </a>
+          </li>
+          <li>
+            <a href="student-profile.html">
+              <span class="menu-icon"><i class="fas fa-user"></i></span>
+              <span>Profile</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      <div class="sidebar-footer">
+            <a href="../index.html" class="logout-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </div> 
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+      <!-- Navbar -->
+      <nav class="navbar">
+        <div class="navbar-left">
+          <button class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+          </button>
+          <h1 class="navbar-title">QR Attendance System</h1>
+        </div>
+        <div class="navbar-right">
+          <div class="notification-icon">
+            <i class="fas fa-bell"></i>
+            <span class="notification-badge" id="notifBadge">3</span>
+          </div>
+          <div class="user-info">
+            <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=youssef" alt="Student" class="user-avatar">
+            <span class="user-name">Youssef Hani</span>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Content -->
+      <div class="content">
+        <div class="welcome-section">
+          <h2 class="welcome-title">Notifications</h2>
+          <p class="welcome-subtitle">Stay updated with your attendance alerts and messages</p>
+        </div>
+
+        <!-- Notification Actions -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+          <div style="display: flex; gap: 12px;">
+            <button class="btn btn-primary" id="markAllRead">
+              <i class="fas fa-check-double"></i> Mark All as Read
+            </button>
+          </div>
+          <div style="color: var(--text-secondary); font-size: 14px;">
+            <span id="unreadCount">3</span> unread notifications
+          </div>
+        </div>
+
+        <!-- Notifications Section -->
+        <div class="section-card">
+          <div class="notification-list" id="notificationList">
+            <!-- Notifications will be rendered here by JavaScript -->
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Sample notifications data
+    const notifications = [
+      {
+        id: 1,
+        type: 'warning',
+        icon: 'fas fa-exclamation-triangle',
+        title: 'Attendance Warning',
+        message: 'Your attendance in Database Systems has dropped below 75%. Please attend upcoming lectures.',
+        time: '2 hours ago',
+        unread: true
+      },
+      {
+        id: 2,
+        type: 'success',
+        icon: 'fas fa-check-circle',
+        title: 'Attendance Recorded',
+        message: 'Your attendance for Software Engineering (Feb 14, 2026) has been successfully recorded.',
+        time: '5 hours ago',
+        unread: true
+      },
+      {
+        id: 3,
+        type: 'info',
+        icon: 'fas fa-comment',
+        title: 'Message from Dr. Smith',
+        message: 'Please review the attendance policy for Web Development course. Contact me if you have questions.',
+        time: '1 day ago',
+        unread: true
+      },
+      {
+        id: 4,
+        type: 'success',
+        icon: 'fas fa-calendar-check',
+        title: 'Perfect Attendance Week',
+        message: 'Congratulations! You maintained perfect attendance this week. Keep up the excellent work!',
+        time: '2 days ago',
+        unread: false
+      },
+      {
+        id: 5,
+        type: 'info',
+        icon: 'fas fa-info-circle',
+        title: 'System Update',
+        message: 'The QR Attendance System will undergo maintenance on Feb 20, 2026 from 2:00 AM to 4:00 AM.',
+        time: '3 days ago',
+        unread: false
+      },
+      {
+        id: 6,
+        type: 'warning',
+        icon: 'fas fa-clock',
+        title: 'Late Arrival Recorded',
+        message: 'You were marked late for Computer Networks on Feb 11, 2026. Please arrive on time.',
+        time: '4 days ago',
+        unread: false
+      }
+    ];
+
+    // Sidebar Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const sidebar = document.getElementById('sidebar');
+
+    menuToggle.addEventListener('click', () => {
+      sidebar.classList.toggle('active');
+      if (window.innerWidth <= 768) {
+        sidebar.classList.toggle('collapsed');
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (window.innerWidth <= 768) {
+        if (!sidebar.contains(e.target) && !menuToggle.contains(e.target)) {
+          sidebar.classList.remove('active');
+          sidebar.classList.add('collapsed');
+        }
+      }
+    });
+
+    // Render notifications
+    function renderNotifications() {
+      const notificationList = document.getElementById('notificationList');
+      notificationList.innerHTML = '';
+
+      notifications.forEach((notif, index) => {
+        const card = document.createElement('div');
+        card.className = `notification-card ${notif.type} ${notif.unread ? 'unread' : ''}`;
+        card.style.animation = `fadeInUp 0.3s ease ${index * 0.1}s forwards`;
+        card.style.opacity = '0';
+        
+        card.innerHTML = `
+          <div class="notification-icon-wrapper">
+            <i class="${notif.icon}"></i>
+          </div>
+          <div class="notification-content">
+            <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 4px;">
+              <h4 class="notification-title">${notif.title}</h4>
+              ${notif.unread ? '<span class="unread-badge">NEW</span>' : ''}
+            </div>
+            <p class="notification-message">${notif.message}</p>
+            <span class="notification-time">
+              <i class="fas fa-clock"></i> ${notif.time}
+            </span>
+          </div>
+        `;
+
+        // Click to mark as read
+        card.addEventListener('click', () => {
+          if (notif.unread) {
+            notif.unread = false;
+            updateUnreadCount();
+            renderNotifications();
+          }
+        });
+
+        notificationList.appendChild(card);
+      });
+
+      updateUnreadCount();
+    }
+
+    // Update unread count
+    function updateUnreadCount() {
+      const unreadCount = notifications.filter(n => n.unread).length;
+      document.getElementById('unreadCount').textContent = unreadCount;
+      document.getElementById('notifBadge').textContent = unreadCount;
+      
+      if (unreadCount === 0) {
+        document.getElementById('notifBadge').style.display = 'none';
+      } else {
+        document.getElementById('notifBadge').style.display = 'block';
+      }
+    }
+
+    // Mark all as read
+    document.getElementById('markAllRead').addEventListener('click', () => {
+      notifications.forEach(notif => {
+        notif.unread = false;
+      });
+      renderNotifications();
+      
+      // Show success feedback
+      const btn = document.getElementById('markAllRead');
+      const originalText = btn.innerHTML;
+      btn.innerHTML = '<i class="fas fa-check"></i> All Marked as Read';
+      btn.disabled = true;
+      
+      setTimeout(() => {
+        btn.innerHTML = originalText;
+        btn.disabled = false;
+      }, 2000);
+    });
+
+    // Initial render
+    renderNotifications();
+
+    // Add pulse animation to unread notifications
+    setInterval(() => {
+      const unreadCards = document.querySelectorAll('.notification-card.unread');
+      unreadCards.forEach(card => {
+        card.style.animation = 'pulse 2s ease-in-out';
+        setTimeout(() => {
+          card.style.animation = '';
+        }, 2000);
+      });
+    }, 5000);
+  </script>
+</body>
+</html>

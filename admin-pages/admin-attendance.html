@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Records - QR Attendance System</title>
+    <link rel="stylesheet" href="../css/admin-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-qrcode"></i>
+                <span>QR Attendance</span>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="admin-dashboard.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="admin-users.html" class="nav-item">
+                <i class="fas fa-users"></i>
+                <span>User Management</span>
+            </a>
+            <a href="admin-attendance.html" class="nav-item active">
+                <i class="fas fa-clipboard-list"></i>
+                <span>Attendance Records</span>
+            </a>
+            <a href="admin-reports.html" class="nav-item">
+                <i class="fas fa-chart-bar"></i>
+                <span>Reports & Analytics</span>
+            </a>
+            <a href="admin-profile.html" class="nav-item">
+                <i class="fas fa-user-circle"></i>
+                <span>Admin Profile</span>
+            </a>
+        </nav>
+         <div class="sidebar-footer">
+            <a href="../index.html" class="logout-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Navigation Bar -->
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="topbar-left">
+                <h1 class="page-title">Attendance Records</h1>
+            </div>
+            <div class="topbar-right">
+                <button class="notification-btn" id="notificationBtn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">5</span>
+                </button>
+                <div class="admin-profile">
+                    <img src="https://ui-avatars.com/api/?name=Admin+User&background=8B5CF6&color=fff&size=40" alt="Admin">
+                    <span class="admin-name">Admin User</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <div class="content-wrapper">
+            <!-- Stats Cards -->
+            <div class="overview-cards">
+                <div class="card stat-card mini">
+                    <div class="card-icon purple">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 id="totalRecords">1,245</h3>
+                        <p>Total Records</p>
+                    </div>
+                </div>
+
+                <div class="card stat-card mini">
+                    <div class="card-icon gradient">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 id="presentCount">1,082</h3>
+                        <p>Present</p>
+                    </div>
+                </div>
+
+                <div class="card stat-card mini">
+                    <div class="card-icon warning">
+                        <i class="fas fa-times-circle"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 id="absentCount">163</h3>
+                        <p>Absent</p>
+                    </div>
+                </div>
+
+                <div class="card stat-card mini">
+                    <div class="card-icon light-purple">
+                        <i class="fas fa-percentage"></i>
+                    </div>
+                    <div class="card-content">
+                        <h3 id="attendanceRate">87%</h3>
+                        <p>Attendance Rate</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter and Search -->
+            <div class="card filter-card">
+                <div class="filter-bar">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search student name..." id="searchAttendance">
+                    </div>
+                    <div class="filter-group">
+                        <input type="date" id="dateFilter" class="form-select">
+                        <select id="courseFilter" class="form-select">
+                            <option value="all">All Courses</option>
+                            <option value="math">Mathematics</option>
+                            <option value="physics">Physics</option>
+                            <option value="chemistry">Chemistry</option>
+                            <option value="biology">Biology</option>
+                            <option value="computer">Computer Science</option>
+                        </select>
+                        <select id="statusFilter" class="form-select">
+                            <option value="all">All Status</option>
+                            <option value="present">Present</option>
+                            <option value="absent">Absent</option>
+                        </select>
+                        <button class="btn btn-outline" onclick="resetFilters()">
+                            <i class="fas fa-redo"></i>
+                            Reset
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Attendance Table -->
+            <div class="card table-card">
+                <div class="card-header">
+                    <h2>
+                        <i class="fas fa-clipboard-list"></i>
+                        Attendance Records
+                    </h2>
+                    <div class="header-actions">
+                        <span class="badge badge-info" id="recordCount">Showing 50 records</span>
+                        <button class="btn btn-outline btn-sm" onclick="exportAttendance()">
+                            <i class="fas fa-download"></i>
+                            Export
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Student Name</th>
+                                    <th>Course</th>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Status</th>
+                                    <th>Teacher</th>
+                                </tr>
+                            </thead>
+                            <tbody id="attendanceTableBody">
+                                <!-- Populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Pagination -->
+                    <div class="pagination">
+                        <button class="pagination-btn" id="prevBtn" onclick="previousPage()">
+                            <i class="fas fa-chevron-left"></i>
+                            Previous
+                        </button>
+                        <div class="pagination-numbers" id="paginationNumbers">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                        <button class="pagination-btn" id="nextBtn" onclick="nextPage()">
+                            Next
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage"></span>
+    </div>
+
+    <script src="../js/admin-script.js"></script>
+    <script src="../js/admin-attendance.js"></script>
+</body>
+</html>

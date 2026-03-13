@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - QR Attendance System</title>
+    <link rel="stylesheet" href="../css/teacher-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-qrcode"></i>
+                <span>QR Attendance</span>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="teacher-dashboard.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="teacher-students.html" class="nav-item">
+                <i class="fas fa-users"></i>
+                <span>Students</span>
+            </a>
+            <a href="teacher-attendance.html" class="nav-item">
+                <i class="fas fa-clipboard-list"></i>
+                <span>Attendance</span>
+            </a>
+            <a href="teacher-profile.html" class="nav-item active">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </a>
+        </nav>
+         <div class="sidebar-footer">
+            <a href="../index.html" class="logout-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Topbar -->
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <h1 class="page-title">Profile</h1>
+            <div class="topbar-actions">
+                <button class="icon-btn" id="notificationBtn">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">3</span>
+                </button>
+                <div class="user-avatar">
+                    <img src="https://ui-avatars.com/api/?name=Youssef+Hani&background=6C5CE7&color=fff" alt="Teacher Avatar">
+                </div>
+            </div>
+        </header>
+
+        <!-- Content -->
+        <div class="content-wrapper">
+            <div class="profile-grid">
+                <!-- Profile Card -->
+                <div class="card profile-card">
+                    <div class="profile-header">
+                        <div class="profile-avatar-large">
+                            <img src="https://ui-avatars.com/api/?name=Youssef+Hani&background=6C5CE7&color=fff&size=200" alt="Teacher Avatar">
+                            <button class="avatar-edit-btn">
+                                <i class="fas fa-camera"></i>
+                            </button>
+                        </div>
+                        <h2>Youssef Hani</h2>
+                        <span class="role-badge">Senior Teacher</span>
+                        <p class="profile-bio">Mathematics Department | 8 years of experience</p>
+                    </div>
+                    <div class="profile-stats">
+                        <div class="profile-stat-item">
+                            <h3>45</h3>
+                            <p>Students</p>
+                        </div>
+                        <div class="profile-stat-item">
+                            <h3>92%</h3>
+                            <p>Avg. Attendance</p>
+                        </div>
+                        <div class="profile-stat-item">
+                            <h3>8</h3>
+                            <p>Years</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Contact Information</h2>
+                        <button class="btn btn-sm btn-primary" onclick="editProfile()">
+                            <i class="fas fa-edit"></i>
+                            Edit
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="info-list">
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div class="info-content">
+                                    <label>Email</label>
+                                    <p>youssef.hani@school.edu</p>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div class="info-content">
+                                    <label>Phone</label>
+                                    <p>+20 123456789</p>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div class="info-content">
+                                    <label>Office</label>
+                                    <p>Building A, Room 205</p>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-id-badge"></i>
+                                </div>
+                                <div class="info-content">
+                                    <label>Employee ID</label>
+                                    <p>TCH-2016-045</p>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-graduation-cap"></i>
+                                </div>
+                                <div class="info-content">
+                                    <label>Department</label>
+                                    <p>Mathematics</p>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <i class="fas fa-calendar-alt"></i>
+                                </div>
+                                <div class="info-content">
+                                    <label>Join Date</label>
+                                    <p>September 1, 2016</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Activity Summary -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Activity Summary</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="activity-summary-grid">
+                            <div class="summary-item">
+                                <div class="summary-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                                    <i class="fas fa-calendar-check"></i>
+                                </div>
+                                <div class="summary-content">
+                                    <h4>1,240</h4>
+                                    <p>Records Checked</p>
+                                    <span class="summary-period">This semester</span>
+                                </div>
+                            </div>
+                            <div class="summary-item">
+                                <div class="summary-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                                <div class="summary-content">
+                                    <h4>28</h4>
+                                    <p>Warnings Issued</p>
+                                    <span class="summary-period">This month</span>
+                                </div>
+                            </div>
+                            <div class="summary-item">
+                                <div class="summary-icon" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="summary-content">
+                                    <h4>156</h4>
+                                    <p>Hours Logged</p>
+                                    <span class="summary-period">This month</span>
+                                </div>
+                            </div>
+                            <div class="summary-item">
+                                <div class="summary-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <div class="summary-content">
+                                    <h4>94%</h4>
+                                    <p>Class Average</p>
+                                    <span class="summary-period">Current term</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Classes -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>My Classes</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="classes-list">
+                            <div class="class-item">
+                                <div class="class-info">
+                                    <h4>Algebra II</h4>
+                                    <p>Period 1 | Room A-205</p>
+                                </div>
+                                <span class="class-students">28 students</span>
+                            </div>
+                            <div class="class-item">
+                                <div class="class-info">
+                                    <h4>Calculus AB</h4>
+                                    <p>Period 3 | Room A-205</p>
+                                </div>
+                                <span class="class-students">17 students</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Preferences</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="settings-list">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Email Notifications</h4>
+                                    <p>Receive daily attendance summaries</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Warning Alerts</h4>
+                                    <p>Get notified when warnings exceed threshold</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <h4>Auto-export Reports</h4>
+                                    <p>Weekly attendance report exports</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage"></span>
+    </div>
+
+    <script src="../js/teacher-script.js"></script>
+    <script src="../js/teacher-profile.js"></script>
+</body>
+</html>
